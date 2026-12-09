@@ -41,9 +41,17 @@ export ANTHROPIC_API_KEY=...   # or put it in .env.local
 
 ## Deploy to Vercel
 
+The Vercel project `roger-chief-of-staff` is connected to this repository: every push to `main` deploys to https://roger-chief-of-staff.vercel.app, and other branches get preview URLs.
+
+To set it up from scratch:
+
 1. Import the project in Vercel (framework: Next.js).
 2. Add the `ANTHROPIC_API_KEY` environment variable. It's optional: without it, the demo engine runs.
 3. Turn on **Web Analytics** in the project's Analytics tab.
+
+## Light and dark theme
+
+The sun/moon switch at the top of the sidebar toggles the theme. The choice is saved in the browser, and first visits follow the device setting. An inline script in `<head>` applies it before first paint, so dark mode never flashes white. Colors live in `src/app/globals.css`: semantic tokens (`--panel`, `--ink`, `--muted`, ...) plus dark re-mappings of the Tailwind palette tints, so components need no `dark:` classes.
 
 ## 3-minute demo script
 
