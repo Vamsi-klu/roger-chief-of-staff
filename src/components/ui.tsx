@@ -21,8 +21,8 @@ export function Button({
   ...rest
 }: ButtonHTMLAttributes<HTMLButtonElement> & { variant?: Variant; size?: "sm" | "md"; loading?: boolean }) {
   const styles: Record<Variant, string> = {
-    primary: "bg-accent text-white hover:bg-indigo-700 shadow-sm",
-    secondary: "bg-white text-ink border border-line hover:bg-stone-50",
+    primary: "bg-accent text-white hover:bg-accent-strong shadow-sm",
+    secondary: "bg-panel text-ink border border-line hover:bg-stone-50",
     ghost: "text-muted hover:text-ink hover:bg-stone-100",
     danger: "text-rose-700 hover:bg-rose-50",
   };
@@ -60,6 +60,19 @@ export function Badge({ tone = "neutral", children, className }: { tone?: Tone; 
   return <span className={cx("inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11.5px] font-medium whitespace-nowrap", tones[tone], className)}>{children}</span>;
 }
 
+/** White or near-black initials, whichever contrasts more with the avatar color (WCAG). */
+function initialsColor(hex: string) {
+  const m = /^#?([0-9a-f]{6})$/i.exec(hex);
+  if (!m) return "#ffffff";
+  const n = parseInt(m[1], 16);
+  const lin = (v: number) => ((v /= 255) <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
+  const L = 0.2126 * lin((n >> 16) & 255) + 0.7152 * lin((n >> 8) & 255) + 0.0722 * lin(n & 255);
+  const DARK_L = 0.0115; // luminance of #1b1a2e
+  const onWhite = 1.05 / (L + 0.05);
+  const onDark = (L + 0.05) / (DARK_L + 0.05);
+  return onWhite >= onDark ? "#ffffff" : "#1b1a2e";
+}
+
 export function Avatar({ person, size = 28 }: { person: Pick<Person, "name" | "color">; size?: number }) {
   const initials = person.name
     .split(" ")
@@ -68,8 +81,8 @@ export function Avatar({ person, size = 28 }: { person: Pick<Person, "name" | "c
     .join("");
   return (
     <span
-      className="inline-flex shrink-0 items-center justify-center rounded-full font-semibold text-white"
-      style={{ width: size, height: size, background: person.color, fontSize: size * 0.38 }}
+      className="inline-flex shrink-0 items-center justify-center rounded-full font-semibold"
+      style={{ width: size, height: size, background: person.color, color: initialsColor(person.color), fontSize: size * 0.38 }}
       title={person.name}
       aria-hidden
     >
@@ -139,17 +152,17 @@ export function TrendChart({
     <svg viewBox={`0 0 ${w} ${h}`} className="w-full" role="img" aria-label="Learning curve">
       {[min, (min + max) / 2, max].map((v) => (
         <g key={v}>
-          <line x1={pad.l} x2={w - pad.r} y1={y(v)} y2={y(v)} stroke="#ece9e3" />
-          <text x={pad.l - 6} y={y(v) + 3.5} textAnchor="end" fontSize="10" fill="#8a867f">
+          <line x1={pad.l} x2={w - pad.r} y1={y(v)} y2={y(v)} className="stroke-line" />
+          <text x={pad.l - 6} y={y(v) + 3.5} textAnchor="end" fontSize="10" className="fill-muted">
             {format(v)}
           </text>
         </g>
       ))}
-      <path d={area} fill="#4f46e5" opacity="0.07" />
-      <path d={path} fill="none" stroke="#4f46e5" strokeWidth="2" strokeLinejoin="round" />
+      <path d={area} className="fill-accent" opacity="0.1" />
+      <path d={path} fill="none" className="stroke-accent" strokeWidth="2" strokeLinejoin="round" />
       {points.map((p, i) => (
         <g key={i}>
-          <circle cx={x(i)} cy={y(p.value)} r={p.live ? 5 : 3.2} fill={p.live ? "#10b981" : "#4f46e5"} stroke="white" strokeWidth="1.5">
+          <circle cx={x(i)} cy={y(p.value)} r={p.live ? 5 : 3.2} className={cx("stroke-panel", p.live ? "fill-emerald-500" : "fill-accent")} strokeWidth="1.5">
             <title>{`${p.label}: ${format(p.value)}${p.live ? " (you, live)" : ""}`}</title>
           </circle>
         </g>
@@ -175,7 +188,7 @@ export function TextArea(props: React.TextareaHTMLAttributes<HTMLTextAreaElement
     <textarea
       {...props}
       className={cx(
-        "w-full rounded-xl border border-line bg-white p-3 text-[14px] leading-relaxed outline-none focus:border-indigo-300 focus:ring-4 focus:ring-indigo-100",
+        "w-full rounded-xl border border-line bg-panel p-3 text-[14px] leading-relaxed outline-none focus:border-indigo-300 focus:ring-4 focus:ring-indigo-100",
         props.className,
       )}
     />

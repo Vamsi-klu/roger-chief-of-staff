@@ -7,6 +7,7 @@ import { computeFocus } from "@/lib/desk";
 import { useStore } from "@/lib/store";
 import { daysBetween } from "@/lib/text";
 import { Avatar, Button, cx } from "./ui";
+import { ThemeToggle } from "./ThemeToggle";
 import { Welcome } from "./Welcome";
 
 const NAV = [
@@ -34,13 +35,14 @@ export function Shell({ children }: { children: ReactNode }) {
 
   return (
     <div className="flex min-h-screen flex-col md:flex-row">
-      <aside className="border-b border-line bg-[#fbfaf8] md:sticky md:top-0 md:flex md:h-screen md:w-64 md:shrink-0 md:flex-col md:border-r md:border-b-0">
+      <aside className="border-b border-line bg-side md:sticky md:top-0 md:flex md:h-screen md:w-64 md:shrink-0 md:flex-col md:border-r md:border-b-0">
         <div className="flex items-center gap-2.5 px-5 pt-5 pb-3">
           <div className="flex size-8 items-center justify-center rounded-lg bg-accent text-[15px] font-bold text-white">R</div>
           <div>
             <div className="text-[15px] font-semibold leading-tight">Roger</div>
             <div className="text-[11.5px] text-muted leading-tight">AI chief of staff</div>
           </div>
+          <ThemeToggle className="ml-auto" />
         </div>
 
         <nav className="flex gap-1 overflow-x-auto px-3 pb-3 md:flex-col md:overflow-visible md:pb-0" aria-label="Main">
@@ -53,7 +55,7 @@ export function Shell({ children }: { children: ReactNode }) {
                 href={n.href}
                 className={cx(
                   "group flex shrink-0 items-center justify-between gap-3 rounded-lg px-3 py-2 text-[14px] transition-colors",
-                  active ? "bg-white font-medium text-ink shadow-sm ring-1 ring-line" : "text-stone-600 hover:bg-white/70",
+                  active ? "bg-panel font-medium text-ink shadow-sm ring-1 ring-line" : "text-stone-600 hover:bg-panel/70",
                 )}
               >
                 <span>
@@ -96,7 +98,7 @@ export function Shell({ children }: { children: ReactNode }) {
       {ready && !state.welcomed && <Welcome />}
 
       <div aria-live="polite" className="pointer-events-none fixed inset-x-0 bottom-5 z-50 flex justify-center px-4">
-        {toastMsg && <div className="rise pointer-events-auto rounded-xl bg-stone-900 px-4 py-2.5 text-[13.5px] text-white shadow-lg">{toastMsg}</div>}
+        {toastMsg && <div className="rise pointer-events-auto rounded-xl bg-stone-900 px-4 py-2.5 text-[13.5px] text-white shadow-lg ring-1 ring-white/10">{toastMsg}</div>}
       </div>
     </div>
   );

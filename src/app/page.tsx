@@ -74,7 +74,7 @@ export default function DeskPage() {
             <Card className="relative overflow-hidden p-6">
               <div className="absolute inset-y-0 left-0 w-1 bg-accent" />
               <div className="mb-3 flex items-center gap-2">
-                <span className="text-[12px] font-semibold tracking-wide text-accent uppercase">Do this now</span>
+                <span className="text-[12px] font-semibold tracking-wide text-accent-ink uppercase">Do this now</span>
                 <Badge tone={KIND_TONE[top.kind]}>{kindLabel(top.kind)}</Badge>
               </div>
               <div className="flex items-start gap-3">
@@ -135,7 +135,7 @@ export default function DeskPage() {
                   onChange={(e) => setNewTask(e.target.value)}
                   placeholder="Add something to your desk…"
                   aria-label="New to-do"
-                  className="h-9 flex-1 rounded-lg border border-line bg-white px-3 text-[14px] outline-none focus:border-indigo-300 focus:ring-4 focus:ring-indigo-100"
+                  className="h-9 flex-1 rounded-lg border border-line bg-panel px-3 text-[14px] outline-none focus:border-indigo-300 focus:ring-4 focus:ring-indigo-100"
                 />
                 <Button type="submit" disabled={!newTask.trim()}>Add</Button>
               </form>
@@ -231,7 +231,7 @@ function DemoTour() {
       <Card className="p-2">
         {steps.map((s) => (
           <Link key={s.t} href={s.href} className="flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-[13.5px] hover:bg-stone-50">
-            <span className={cx("flex size-5 items-center justify-center rounded-full text-[11px]", did(s.t) ? "bg-emerald-500 text-white" : "border border-stone-300 text-transparent")}>✓</span>
+            <span className={cx("flex size-5 items-center justify-center rounded-full text-[11px]", did(s.t) ? "bg-emerald-500 text-white" : "border border-stone-300")} aria-hidden>{did(s.t) ? "✓" : ""}</span>
             <span className={cx(did(s.t) && "text-muted line-through")}>{s.label}</span>
           </Link>
         ))}

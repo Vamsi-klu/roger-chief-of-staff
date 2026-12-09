@@ -106,7 +106,7 @@ export default function MemoryPage() {
             <select
               value={loop}
               onChange={(e) => setLoop(e.target.value as Loop)}
-              className="h-9 rounded-lg border border-line bg-white px-2 text-[14px]"
+              className="h-9 rounded-lg border border-line bg-panel px-2 text-[14px]"
               aria-label="Which loop"
             >
               {LOOPS.map((l) => (
@@ -120,7 +120,7 @@ export default function MemoryPage() {
               onChange={(e) => setText(e.target.value)}
               placeholder='e.g. "Never schedule anything before 9:30"'
               aria-label="New preference"
-              className="h-9 min-w-60 flex-1 rounded-lg border border-line bg-white px-3 text-[14px] outline-none focus:border-indigo-300 focus:ring-4 focus:ring-indigo-100"
+              className="h-9 min-w-60 flex-1 rounded-lg border border-line bg-panel px-3 text-[14px] outline-none focus:border-indigo-300 focus:ring-4 focus:ring-indigo-100"
             />
             <Button type="submit" variant="primary" disabled={!text.trim()}>Add</Button>
           </form>

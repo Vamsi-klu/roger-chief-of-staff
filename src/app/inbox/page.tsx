@@ -192,7 +192,7 @@ function EmailDetail({ email: e }: { email: Email }) {
               <Badge tone="green">Sent (simulated)</Badge>
               <span className="text-[13px] text-muted">You kept {e.sent.kept}% of Roger&apos;s draft.</span>
             </div>
-            <pre className="rounded-xl border border-line bg-white p-4 font-sans text-[14px] leading-relaxed whitespace-pre-wrap">{e.sent.text}</pre>
+            <pre className="rounded-xl border border-line bg-panel p-4 font-sans text-[14px] leading-relaxed whitespace-pre-wrap">{e.sent.text}</pre>
             {e.sent.lessons.length > 0 ? (
               <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-3.5 text-[13.5px]">
                 <div className="mb-1 font-medium text-emerald-900">Learned from your edits → saved to Memory</div>

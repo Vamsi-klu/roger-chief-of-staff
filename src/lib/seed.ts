@@ -37,7 +37,7 @@ const PEOPLE: Person[] = [
   { id: "marcus", name: "Marcus Lee", role: "Design Lead", color: "#f97316", email: "marcus@lumora.example" },
   { id: "sofia", name: "Sofia Martins", role: "Data Science Lead", color: "#10b981", email: "sofia@lumora.example" },
   { id: "dev", name: "Dev Kapoor", role: "Growth PM", color: "#e11d48", email: "dev@lumora.example" },
-  { id: "hannah", name: "Hannah Cho", role: "Partnerships", color: "#a855f7", email: "hannah@lumora.example" },
+  { id: "hannah", name: "Hannah Cho", role: "Partnerships", color: "#9333ea", email: "hannah@lumora.example" },
   { id: "omar", name: "Omar Haddad", role: "Finance Business Partner", color: "#64748b", email: "omar@lumora.example" },
   { id: "lena", name: "Lena Fischer", role: "Trust & Safety Lead", color: "#d97706", email: "lena@lumora.example" },
   { id: "tomas", name: "Tomás Reyes", role: "Creator Programs", color: "#0d9488", email: "tomas@lumora.example" },

@@ -177,7 +177,7 @@ function MeetingDetail({ meeting: m }: { meeting: Meeting }) {
         </div>
         <div className="flex -space-x-1.5">
           {m.attendeeIds.map((id) => (
-            <span key={id} className="rounded-full ring-2 ring-white">
+            <span key={id} className="rounded-full ring-2 ring-panel">
               <Avatar person={person(id)} size={28} />
             </span>
           ))}
@@ -224,8 +224,8 @@ function MeetingDetail({ meeting: m }: { meeting: Meeting }) {
               {m.briefing.points.map((p, i) => {
                 const hit = m.grade?.covered.includes(i);
                 return (
-                  <div key={i} className={cx("flex gap-3 rounded-xl border p-3.5", m.grade ? (hit ? "border-emerald-200 bg-emerald-50/50" : "border-line bg-white opacity-70") : "border-line bg-white")}>
-                    <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-accent-soft text-[12px] font-semibold text-accent">{m.grade ? (hit ? "✓" : "–") : i + 1}</span>
+                  <div key={i} className={cx("flex gap-3 rounded-xl border p-3.5", m.grade ? (hit ? "border-emerald-200 bg-emerald-50/50" : "border-line bg-panel opacity-70") : "border-line bg-panel")}>
+                    <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-accent-soft text-[12px] font-semibold text-accent-ink">{m.grade ? (hit ? "✓" : "–") : i + 1}</span>
                     <div>
                       <div className="text-[14px] font-medium leading-snug">{p.title}</div>
                       <div className="mt-0.5 text-[13px] text-muted">{p.why}</div>

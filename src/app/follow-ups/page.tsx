@@ -68,7 +68,7 @@ function FollowUps() {
             role="tab"
             aria-selected={tab === t}
             onClick={() => setTab(t)}
-            className={cx("cursor-pointer rounded-lg px-3 py-1.5 font-medium", tab === t ? "bg-white shadow-sm" : "text-muted hover:text-ink")}
+            className={cx("cursor-pointer rounded-lg px-3 py-1.5 font-medium", tab === t ? "bg-panel shadow-sm" : "text-muted hover:text-ink")}
           >
             {t === "theirs" ? `Owed to you (${state.asks.filter((a) => a.direction === "theirs" && a.status === "open").length})` : `You owe (${state.asks.filter((a) => a.direction === "mine" && a.status === "open").length})`}
           </button>
@@ -170,7 +170,7 @@ function AskRow({ ask, defaultOpen }: { ask: Ask; defaultOpen: boolean }) {
           {ask.nudges.length > 0 && (
             <div className="space-y-1.5">
               {ask.nudges.map((n, i) => (
-                <div key={i} className="rounded-lg border border-line bg-white px-3 py-2 text-[13px]">
+                <div key={i} className="rounded-lg border border-line bg-panel px-3 py-2 text-[13px]">
                   <span className="text-muted">Nudged {relDays(n.at)}:</span> {n.text}
                 </div>
               ))}
@@ -267,7 +267,7 @@ function Capture({ onDone }: { onDone: () => void }) {
         <div className="mt-4 space-y-2 border-t border-line pt-4">
           {items.length === 0 && <div className="text-[13.5px] text-muted">No clear asks found. Try lines like &quot;Priya to send X by Friday&quot;.</div>}
           {items.map((i, n) => (
-            <label key={n} className="flex cursor-pointer items-center gap-3 rounded-lg border border-line bg-white px-3 py-2 text-[13.5px]">
+            <label key={n} className="flex cursor-pointer items-center gap-3 rounded-lg border border-line bg-panel px-3 py-2 text-[13.5px]">
               <input type="checkbox" checked={i.keep} onChange={(e) => setItems((xs) => xs!.map((x, k) => (k === n ? { ...x, keep: e.target.checked } : x)))} />
               <Badge tone={i.direction === "theirs" ? "indigo" : "amber"}>{i.direction === "theirs" ? `${i.personName} owes you` : `You owe ${i.personName}`}</Badge>
               <span className="flex-1">{i.what}</span>

@@ -13,7 +13,7 @@ export function Welcome() {
   };
   return (
     <div className="fixed inset-0 z-40 flex items-center justify-center bg-stone-900/40 p-4 backdrop-blur-[2px]" role="dialog" aria-modal aria-labelledby="welcome-title">
-      <div className="rise w-full max-w-lg rounded-2xl bg-white p-7 shadow-2xl">
+      <div className="rise w-full max-w-lg rounded-2xl bg-panel p-7 shadow-2xl">
         <div className="mb-4 flex size-10 items-center justify-center rounded-xl bg-accent text-lg font-bold text-white">R</div>
         <h2 id="welcome-title" className="text-xl font-semibold tracking-tight">Meet Roger, your AI chief of staff</h2>
         <p className="mt-2 text-[14.5px] leading-relaxed text-muted">

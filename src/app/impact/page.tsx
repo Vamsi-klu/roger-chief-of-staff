@@ -46,7 +46,7 @@ export default function ImpactPage() {
         <Stat label="People unblocked" value={unblocked} hint="nudges sent, promises kept" />
       </div>
 
-      <Card className="mb-6 flex flex-wrap items-center justify-between gap-4 bg-linear-to-r from-indigo-50 to-white p-5">
+      <Card className="mb-6 flex flex-wrap items-center justify-between gap-4 bg-linear-to-r from-accent-soft to-panel p-5">
         <div>
           <div className="text-[13px] text-muted">Projected for a typical week</div>
           <div className="text-[28px] font-semibold tracking-tight text-indigo-900">≈ {(weeklyMinutes / 60).toFixed(1)} hours saved</div>
@@ -121,7 +121,7 @@ function Feedback({ onRate }: { onRate: (n: number) => void }) {
             role="radio"
             aria-checked={rating === n}
             onClick={() => setRating(n)}
-            className={cx("size-9 cursor-pointer rounded-lg border text-[14px] font-medium", rating >= n ? "border-indigo-300 bg-accent-soft text-indigo-800" : "border-line bg-white text-muted hover:bg-stone-50")}
+            className={cx("size-9 cursor-pointer rounded-lg border text-[14px] font-medium", rating >= n ? "border-indigo-300 bg-accent-soft text-indigo-800" : "border-line bg-panel text-muted hover:bg-stone-50")}
           >
             {n}
           </button>

@@ -1,23 +1,95 @@
 @import "tailwindcss";
 
+/* ---------------------------------------------------------------------------
+   Themes. Light is the default; <html data-theme="dark"> switches every token.
+   Components use the semantic colors below (bg-panel, text-muted, ...). The
+   status tints (amber/rose/emerald/indigo/violet/stone) are Tailwind palette
+   variables, re-mapped for dark mode at the bottom of this file.
+   --------------------------------------------------------------------------- */
+
 :root {
   color-scheme: light;
   --bg: #f6f5f2;
   --panel: #ffffff;
+  --side: #fbfaf8;
+  --subtle: #f4f3f0;
   --ink: #1c1b1a;
   --muted: #6b6862;
   --line: #e7e4de;
   --accent: #4f46e5;
+  --accent-strong: #4338ca;
+  --accent-ink: #4f46e5;
   --accent-soft: #eef0ff;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #121220;
+  --panel: #1b1b2c;
+  --side: #161626;
+  --subtle: #23233a;
+  --ink: #ecebf5;
+  --muted: #a3a1b8;
+  --line: #2f2e47;
+  --accent: #645bf7;
+  --accent-strong: #554cea;
+  --accent-ink: #aaa5ff;
+  --accent-soft: #26244a;
+
+  /* Neutral greys used for chips, tabs, skeletons and hover fills. */
+  --color-stone-50: #1f1f33;
+  --color-stone-100: #26263c;
+  --color-stone-200: #33334d;
+  --color-stone-300: #4a4a66;
+  --color-stone-600: #b9b7cc;
+  --color-stone-700: #cfcde0;
+  --color-stone-800: #dddbea;
+
+  /* Status tints: dark washes for backgrounds, light tones for text. */
+  --color-amber-50: #2d2410;
+  --color-amber-200: #5c4715;
+  --color-amber-700: #fbbf24;
+  --color-amber-800: #fcd34d;
+  --color-amber-900: #fde68a;
+  --color-amber-950: #fef3c7;
+
+  --color-rose-50: #33161d;
+  --color-rose-200: #6b2537;
+  --color-rose-600: #fb7185;
+  --color-rose-700: #fda4af;
+
+  --color-emerald-50: #0f2a22;
+  --color-emerald-200: #1f5544;
+  --color-emerald-600: #34d399;
+  --color-emerald-700: #6ee7b7;
+  --color-emerald-800: #a7f3d0;
+  --color-emerald-900: #a7f3d0;
+  --color-emerald-950: #d1fae5;
+
+  --color-indigo-100: #2a2850;
+  --color-indigo-200: #3d3a7a;
+  --color-indigo-300: #5650b0;
+  --color-indigo-700: #c7c4ff;
+  --color-indigo-800: #d6d3ff;
+  --color-indigo-900: #e0deff;
+  --color-indigo-950: #ecebff;
+
+  --color-violet-50: #2a1d40;
+  --color-violet-200: #4c3575;
+  --color-violet-700: #d8b4fe;
 }
 
 @theme inline {
   --color-bg: var(--bg);
   --color-panel: var(--panel);
+  --color-side: var(--side);
+  --color-subtle: var(--subtle);
   --color-ink: var(--ink);
   --color-muted: var(--muted);
   --color-line: var(--line);
   --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-accent-ink: var(--accent-ink);
   --color-accent-soft: var(--accent-soft);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
@@ -27,15 +99,23 @@ body {
   background: var(--bg);
   color: var(--ink);
   font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
 }
 
 ::selection {
   background: #c7d2fe;
 }
+:root[data-theme="dark"] ::selection {
+  background: #3d3a7a;
+}
 
 textarea,
-input {
+input,
+select {
   font: inherit;
+  color: inherit;
 }
 
 @keyframes rise {
@@ -55,5 +135,8 @@ input {
 @media (prefers-reduced-motion: reduce) {
   .rise {
     animation: none;
+  }
+  body {
+    transition: none;
   }
 }
